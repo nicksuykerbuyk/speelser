@@ -8,7 +8,7 @@ const { image, alt, side = 'left', portrait = false } = Astro.props;
 ---
 
 <div class:list={['split', `split--${side}`]}>
-  <Picture src={image} alt={alt} formats={['avif', 'webp']} widths={[400, 550, 800, 1100]} sizes="(min-width: 861px) 560px, 92vw" class:list={['split__img', { 'split__img--portrait': portrait }]} />
+  <Picture src={image} alt={alt} formats={['avif', 'webp']} widths={[400, 530, 800, 1100]} sizes="(min-width: 861px) 560px, 92vw" class:list={['split__img', { 'split__img--portrait': portrait }]} />
   <div class="prose"><slot /></div>
 </div>
 

@@ -6,7 +6,7 @@ export const site = {
   /** Volledige URL zonder slash op het einde (nodig voor sitemap en canonical links) */
   url: 'https://spelpraktijk.be',
   /** workers.dev-adres van de Worker; de automatische klikronde test hier zolang de site niet live is */
-  previewUrl: '',
+  previewUrl: 'https://speelser.nick-c6f.workers.dev',
   /** Zolang dit op false staat, test de klikronde het preview-adres. Op true zetten bij de livegang. */
   live: false,
   name: 'Speelser',
@@ -77,10 +77,9 @@ export const site = {
       providerName: 'MXroute',
     },
     /**
-     * Turnstile site key (publiek). Dit is de testsleutel van Cloudflare,
-     * die altijd slaagt: vervangen door de echte sleutel per site.
+     * Turnstile site key (publiek). Widget "Speelser contactformulier" in Cloudflare.
      */
-    turnstileSiteKey: '1x00000000000000000000AA',
+    turnstileSiteKey: '0x4AAAAAAG8CDJYCpHBJSlqX',
   },
 
   /**
