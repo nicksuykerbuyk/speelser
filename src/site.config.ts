@@ -66,13 +66,13 @@ export const site = {
      * Afzender. Bij smtp: het adres van de mailbox zelf (anders faalt SPF/DKIM).
      * Bij brevo: een geverifieerde afzender in Brevo.
      */
-    from: { email: 'website@spelpraktijk.be', name: 'Website Speelser' },
+    from: { email: 'heidi@spelpraktijk.be', name: 'Website Speelser' },
     smtp: {
       /** Bij MXroute: de servernaam uit het MXroute-panel (bv. xxx.mxrouting.net) */
       host: 'mail.billiebranding.be',
       /** 465 = TLS (aanbevolen), 587 = STARTTLS */
       port: 465,
-      username: 'website@spelpraktijk.be',
+      username: 'heidi@spelpraktijk.be',
       /** Naam van de mailprovider voor de privacyverklaring (bv. 'MXroute') */
       providerName: 'MXroute',
     },
