@@ -32,7 +32,7 @@ Technisch fundament voor statische klantsites op Cloudflare. Dit is **geen kant-
    - Turnstile-widget aanmaken; site key in `site.config.ts`.
    - Secrets instellen: `TURNSTILE_SECRET_KEY` + `SMTP_PASSWORD` (bij `provider: 'smtp'`) of `BREVO_API_KEY` (bij `provider: 'brevo'`).
 7. **Bij een overzet van een bestaande site:** alle oude URL's doorverwijzen in `public/_redirects`.
-8. **Live zetten:** domein bij `routes` in `wrangler.jsonc`, `site.url` invullen, `noindex` op de homepage weghalen.
+8. **Live zetten:** domein bij `routes` in `wrangler.jsonc`, `site.url` invullen, `noindex` op de homepage weghalen. Zet in Cloudflare bij de zone **Always Use HTTPS** aan (SSL/TLS → Edge Certificates), anders blijft `http://` gewoon laden zonder doorverwijzing.
 9. **Meten:**
    - **Cloudflare Web Analytics (standaard, altijd):** in Cloudflare → Web Analytics staat de zone normaal al. Zet ze op **Enable** (niet "Enable, excluding visitor data in the EU": dan meet je geen Belgische bezoekers). Cloudflare voegt het script automatisch in; de CSP in `public/_headers` laat het al toe. Geen cookies, dus geen cookiebanner.
    - Search Console (domeineigendom, verificatie via DNS-TXT in Cloudflare, `sitemap-index.xml` indienen) en site toevoegen aan de uptime-monitoring.
@@ -69,6 +69,7 @@ De Content-Security-Policy in `public/_headers` laat alleen de eigen site, Cloud
 - [ ] `og-image.jpg` (1200×630) en favicon van de klant
 - [ ] Geen `noindex` meer op pagina's die gevonden moeten worden
 - [ ] Doorverwijzingen voor oude URL's (bij een overzet)
+- [ ] Cloudflare **Always Use HTTPS** staat aan: `http://domein.be` verwijst door naar `https://`
 - [ ] Search Console geverifieerd en sitemap ingediend
 - [ ] Cloudflare Web Analytics op **Enable** (niet de EU-uitsluiting) en na de livegang komen er bezoeken binnen
 - [ ] GA4 / Meta-pixel alleen indien nodig (leeg = geen cookiebanner)
