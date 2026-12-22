@@ -1,0 +1,24 @@
+---
+/** Foto naast tekst. Op gsm staat de foto altijd boven de tekst. */
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props { image: ImageMetadata; alt: string; side?: 'left' | 'right'; portrait?: boolean }
+const { image, alt, side = 'left', portrait = false } = Astro.props;
+---
+
+<div class:list={['split', `split--${side}`]}>
+  <Picture src={image} alt={alt} formats={['avif', 'webp']} widths={[400, 550, 800, 1100]} sizes="(min-width: 861px) 560px, 92vw" class:list={['split__img', { 'split__img--portrait': portrait }]} />
+  <div class="prose"><slot /></div>
+</div>
+
+<style>
+  .split { display: grid; gap: var(--space-l); align-items: start; }
+  .split :global(.split__img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-m); }
+  .split :global(.split__img--portrait) { aspect-ratio: 3 / 4; }
+  .prose > :global(:first-child) { margin-top: 0; }
+  @media (min-width: 861px) {
+    .split { grid-template-columns: 1fr 1fr; }
+    .split--right > :global(picture) { order: 2; }
+  }
+</style>

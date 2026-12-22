@@ -1,0 +1,19 @@
+---
+/** Tekstlink met schuin pijltje */
+interface Props { href: string; size?: 's' | 'l' }
+const { href, size = 'l' } = Astro.props;
+---
+
+<a href={href} class:list={['arrow-link', `arrow-link--${size}`]}>
+  <span><slot /></span>
+  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" /></svg>
+</a>
+
+<style>
+  .arrow-link { display: inline-flex; align-items: center; gap: 0.4em; color: inherit; text-decoration: none; }
+  .arrow-link span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  .arrow-link svg { width: 0.85em; height: 0.85em; transition: transform 0.2s; }
+  .arrow-link:hover svg { transform: translate(3px, -3px); }
+  .arrow-link--l { font-size: var(--text-l); }
+  .arrow-link--s { font-size: var(--text-m); color: var(--color-accent); font-weight: 600; }
+</style>

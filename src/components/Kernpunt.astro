@@ -1,0 +1,18 @@
+---
+/** Tussentitel met contactlink links, samenvatting rechts. */
+import ArrowLink from './ArrowLink.astro';
+interface Props { title: string }
+---
+
+<div class="kernpunt">
+  <div class="stack" style="--stack-space: var(--space-s)">
+    <h3>{Astro.props.title}</h3>
+    <p><ArrowLink href="/contact/">Contact</ArrowLink></p>
+  </div>
+  <p><slot /></p>
+</div>
+
+<style>
+  .kernpunt { display: grid; gap: var(--space-m) var(--space-l); margin-top: var(--space-l); padding-top: var(--space-l); border-top: 1px solid color-mix(in srgb, var(--color-text) 18%, transparent); }
+  @media (min-width: 861px) { .kernpunt { grid-template-columns: 1fr 1fr; } }
+</style>

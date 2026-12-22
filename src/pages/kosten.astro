@@ -1,0 +1,34 @@
+---
+/** Prijzen: src/data/kosten.yml (aan te passen via Pages CMS) */
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+
+const { titel, tarieven, opmerkingen } = (await getEntry('kosten', 'kosten'))!.data;
+---
+
+<BaseLayout title="Kosten" description="De kosten voor speltherapie bij Speelser: tarieven voor kennismaking, intake, observatie, therapiesessies en oudergesprekken.">
+  <PageHero title="Kosten">
+    <p>De kosten voor speltherapie bij Speelser zijn transparant en vind je op deze pagina. Voor meer info kan je <a href="/contact/">contact</a> opnemen met mij.</p>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="intro">Speelser biedt speltherapie aan voor kinderen van 4 tot 12 jaar om via spel emoties te uiten en nieuw gedrag te proberen.</h2>
+      <h3>{titel}</h3>
+      <dl class="prijzen">
+        {tarieven.map((t) => <div><dt>{t.naam}</dt><dd>{t.prijs}</dd></div>)}
+      </dl>
+      <div class="prose opmerkingen">{opmerkingen?.map((o) => <p>{o}</p>)}</div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .intro { padding-bottom: var(--space-l); margin-bottom: var(--space-l); border-bottom: 1px solid var(--color-border); }
+  .prijzen { margin-block: var(--space-m) var(--space-l); }
+  .prijzen div { display: flex; justify-content: space-between; gap: var(--space-m); padding: var(--space-s); }
+  .prijzen div:nth-child(odd) { background: var(--color-bg-alt); }
+  .prijzen dd { font-weight: 700; white-space: nowrap; }
+  .opmerkingen { max-width: 80ch; padding-inline: var(--space-s); }
+</style>

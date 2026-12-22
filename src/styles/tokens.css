@@ -9,25 +9,25 @@
 
 :root {
   /* Kleuren */
-  --color-primary: #1f3a5f;
+  --color-primary: #040d1a;
   --color-primary-contrast: #ffffff;
-  --color-accent: #e07a3f;
+  --color-accent: #17796a; /* donkerder dan het logogroen, zodat tekst en knoppen leesbaar zijn */
+  --color-brand: #209e8b; /* groen uit het logo, voor vlakken en iconen */
   --color-accent-contrast: #ffffff;
-  --color-text: #1b1b1b;
+  --color-text: #111111;
   --color-text-muted: #5c5c5c;
   --color-bg: #ffffff;
-  --color-bg-alt: #f4f2ee;
-  --color-border: #e2ded6;
+  --color-bg-alt: #e4f3f1;
+  --color-border: #d5dcda;
   --color-success: #2e7d4f;
   --color-error: #b3261e;
 
   /* Lettertypes */
   --font-body: var(--font-brand-body);
-  /* Apart koplettertype? Voeg een tweede font toe met cssVariable '--font-brand-heading' en gebruik die hier. */
-  --font-heading: var(--font-body);
-  --font-weight-heading: 700;
+  --font-heading: var(--font-brand-heading);
+  --font-weight-heading: 400;
   --line-height-body: 1.6;
-  --line-height-heading: 1.15;
+  --line-height-heading: 1.25;
 
   /* Typografische schaal (vloeiend tussen mobiel en desktop) */
   --text-s: clamp(0.875rem, 0.85rem + 0.1vw, 0.938rem);
@@ -54,8 +54,8 @@
   --shadow-m: 0 8px 24px rgb(0 0 0 / 0.08);
 
   /* Layout */
-  --container-width: 1200px;
+  --container-width: 1160px;
   --container-narrow: 760px;
   --gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
-  --header-height: 76px;
+  --header-height: 96px;
 }

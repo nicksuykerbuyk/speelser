@@ -1,0 +1,32 @@
+---
+/** Grote foto bovenaan elke pagina, met de titel linksonder en een korte zin rechtsonder. */
+import { Picture } from 'astro:assets';
+import hero from '../assets/hero-verfhand.jpg';
+
+interface Props { title: string; full?: boolean }
+const { title, full = false } = Astro.props;
+---
+
+<section class:list={['hero', { 'hero--full': full }]}>
+  <Picture src={hero} alt="" formats={['avif', 'webp']} widths={[640, 1024, 1440, 1920]} sizes="100vw" loading="eager" fetchpriority="high" class="hero__img" />
+  <div class="container hero__inner">
+    <div>
+      <h1>{title}</h1>
+      <slot name="link" />
+    </div>
+    {Astro.slots.has('default') && <div class="hero__text"><slot /></div>}
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: 62svh; color: var(--color-primary-contrast); background: var(--color-primary); }
+  .hero--full { min-height: 100svh; }
+  .hero :global(picture) { position: absolute; inset: 0; z-index: -2; }
+  .hero :global(.hero__img) { width: 100%; height: 100%; object-fit: cover; }
+  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.35) 45%, rgb(0 0 0 / 0.6)); }
+  .hero__inner { display: grid; gap: var(--space-l); padding-block: calc(var(--header-height) + var(--space-l)) var(--space-xl); }
+  .hero h1 { font-size: var(--text-hero); }
+  .hero__text::before { content: ''; display: block; width: 100px; border-top: 1px solid currentColor; margin-bottom: var(--space-s); }
+  .hero__text :global(a) { color: inherit; }
+  @media (min-width: 861px) { .hero__inner { grid-template-columns: 1fr 1fr; align-items: end; } }
+</style>

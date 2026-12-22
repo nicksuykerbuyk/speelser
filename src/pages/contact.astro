@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../site.config';
+
+const { phone, email, address } = site.contact;
+---
+
+<BaseLayout title="Contact" description="Neem contact op met Speelser in Kalmthout (Nieuwmoer) voor meer info over speltherapie of om een afspraak te maken.">
+  <PageHero title="Contact">
+    <p>Neem contact met mij op voor meer info of voor het maken van een afspraak.</p>
+  </PageHero>
+
+  <section class="section">
+    <div class="container contact">
+      <div class="prose">
+        <h2>Stuur een berichtje</h2>
+        <p>Wil je graag een afspraak maken, dan kan dat eenvoudig via e-mail of het contactformulier.</p>
+        <p>Voor meer informatie mag je me altijd een berichtje sturen of even bellen.</p>
+        <h3>Info</h3>
+        <p><a href={`tel:${phone.replace(/[^+\d]/g, '')}`}>{phone}</a><br /><a href={`mailto:${email}`}>{email}</a></p>
+        <h3>Adres</h3>
+        <p>{address.street}<br />{address.postalCode} {address.city} - {address.district}<br />België</p>
+      </div>
+      <div class="contact__form"><ContactForm subject="Bericht via spelpraktijk.be" showPhone={false} showTopic /></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact { display: grid; gap: var(--space-l); align-items: start; }
+  .contact h2 { margin-top: 0; }
+  .contact__form { padding: var(--space-m); background: var(--color-bg-alt); border-radius: var(--radius-l); }
+  @media (min-width: 861px) { .contact { grid-template-columns: 1fr 1fr; } }
+</style>

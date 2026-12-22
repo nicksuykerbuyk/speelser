@@ -1,0 +1,48 @@
+---
+/** Teksten: src/data/over-mij.yml (aan te passen via Pages CMS) */
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Split from '../components/Split.astro';
+import ArrowLink from '../components/ArrowLink.astro';
+import { alineas } from '../lib/alineas';
+import tekenen from '../assets/tekentafel.webp';
+import vlinder from '../assets/meisje-vlinder.webp';
+
+const { intro, aanpak, opleidingen, vragen } = (await getEntry('overMij', 'over-mij'))!.data;
+---
+
+<BaseLayout title="Over mij" description="Maak kennis met Heidi van Speelser: haar aanpak, expertise en opleidingen als speltherapeut voor kinderen van 4 tot 12 jaar.">
+  <PageHero title="Over mij" />
+
+  <section class="section">
+    <div class="container">
+      <Split image={tekenen} alt="Kind tekent aan een tafel met stiften en waterverf" side="right">
+        <h2>{intro.titel}</h2>
+        {alineas(intro.tekst).map((a) => <p>{a}</p>)}
+      </Split>
+
+      <div class="prose blok">
+        <h2>{aanpak.titel}</h2>
+        {alineas(aanpak.tekst).map((a) => <p>{a}</p>)}
+      </div>
+
+      <div class="lijn">
+        <Split image={vlinder} alt="Meisje met vlindervleugels voor een deur" side="right" portrait>
+          <h2>Expertise en opleidingen</h2>
+          <ul>{opleidingen.map((o) => <li>{o}</li>)}</ul>
+          <h3>{vragen.titel}</h3>
+          {alineas(vragen.tekst).map((a) => <p>{a}</p>)}
+          <p><ArrowLink href="/contact/">Contact opnemen</ArrowLink></p>
+        </Split>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .blok { margin-top: var(--space-l); }
+  .blok p { max-width: 75ch; }
+  .blok h2 { margin-top: 0; }
+  .lijn { margin-top: var(--space-l); padding-top: var(--space-l); border-top: 1px solid var(--color-border); }
+</style>

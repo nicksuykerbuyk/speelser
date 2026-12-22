@@ -51,6 +51,8 @@ a:hover { color: var(--color-accent); }
 .container { width: min(100% - 2 * var(--gutter), var(--container-width)); margin-inline: auto; }
 .container--narrow { width: min(100% - 2 * var(--gutter), var(--container-narrow)); }
 .section { padding-block: var(--space-section); }
+/* Pagina's zonder PageHero: donkere strook achter de header */
+.section--kop { border-top: var(--header-height) solid var(--color-primary); }
 .section--alt { background: var(--color-bg-alt); }
 .section--primary { background: var(--color-primary); color: var(--color-primary-contrast); }
 .section--primary a { color: inherit; }

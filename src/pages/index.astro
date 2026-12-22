@@ -1,20 +1,98 @@
 ---
-/**
- * Homepage: wordt per klant volledig zelf gebouwd.
- * Dit is enkel een tijdelijke plaatshouder zodat de starter bouwt.
- */
+import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ContactBlock from '../components/sections/ContactBlock.astro';
+import PageHero from '../components/PageHero.astro';
+import ArrowLink from '../components/ArrowLink.astro';
+import trein from '../assets/treinbaan.webp';
+import zand from '../assets/zandbak.webp';
+import tekenen from '../assets/tekentafel.webp';
+import boten from '../assets/houten-bootjes.webp';
+import verf from '../assets/meisje-verf.webp';
+import blokken from '../assets/blokkentoren.webp';
+import parachute from '../assets/kinderen-parachute.png';
+
+const fotos = [
+  { src: trein, alt: 'Houten treinbaan op een speelmat' },
+  { src: zand, alt: 'Speelgoedvrachtwagen in het zand' },
+  { src: tekenen, alt: 'Kind tekent aan een tafel met stiften en waterverf' },
+];
+const kaarten = [
+  { src: boten, alt: 'Houten speelgoedbootjes', titel: 'Wat is speltherapie?', tekst: 'Speltherapie is een vorm van therapie voor kinderen die zijn vastgelopen in hun sociaal-emotionele ontwikkeling.', href: '/meer-info/#wat' },
+  { src: verf, alt: 'Lachend meisje vol kleurrijke verf', titel: 'Voor welke kinderen?', tekst: 'Wanneer een kind vastloopt in zijn ontwikkeling, kunnen hier allerlei verschillende redenen voor zijn.', href: '/meer-info/#wie' },
+  { src: blokken, alt: 'Toren van houten blokken', titel: 'Verloop van de therapie', tekst: 'Als ouder of verzorger kunt u uw kind zelf aanmelden voor speltherapie door een speltherapeut.', href: '/meer-info/#verloop' },
+];
 ---
 
+{/* noindex weghalen bij de livegang */}
 <BaseLayout noindex>
+  <PageHero title="Speelser – Praktijk voor speltherapie" full>
+    <p slot="link" class="hero-link"><ArrowLink href="/meer-info/">Meer info</ArrowLink></p>
+    <p>Spelen is voor kinderen een manier om de wereld te ontdekken, om gevoelens te uiten en te verwerken.</p>
+  </PageHero>
+
   <section class="section">
-    <div class="container container--narrow stack">
-      <p class="eyebrow">Billie Branding starter</p>
-      <h1>Hier komt de homepage</h1>
-      <p>Deze pagina wordt per klant op maat gebouwd.</p>
+    <div class="container">
+      <h2>Speelser biedt speltherapie aan voor kinderen van 4 tot 12 jaar om gevoelens te uiten en verwerken.</h2>
+      <div class="rij rij--lijn">
+        <h3>Speciaal ontwikkelde therapievorm</h3>
+        <p>Speltherapie is een speciaal ontwikkelde therapievorm voor kinderen van 4 tot 12 jaar die vastlopen in hun sociaal-emotionele ontwikkeling. Door middel van spel kunnen kinderen hun emoties uiten, ervaringen verwerken en nieuwe gedragingen uitproberen in een veilige en ondersteunende omgeving.</p>
+      </div>
+      <div class="rij">
+        <h3>Emoties uiten door middel van spel</h3>
+        <div class="fotos">
+          {fotos.map((f) => <Picture src={f.src} alt={f.alt} formats={['avif', 'webp']} widths={[260, 400, 600]} sizes="(min-width: 861px) 240px, 30vw" />)}
+        </div>
+      </div>
     </div>
   </section>
 
-  <ContactBlock />
+  <section class="section section--alt">
+    <div class="container">
+      <div class="prose">
+        <h2>Over speltherapie bij Speelser</h2>
+        <p>Heeft uw kind last van angst, somberheid, agressie, leerproblemen of fysieke klachten zonder medische oorzaak? Of heeft uw kind een ingrijpende gebeurtenis meegemaakt? Speltherapie kan helpen.</p>
+        <p>In mijn speciaal ingerichte spelkamer kan uw kind spelen met poppen, dieren, zandtafels, rollenspellen, tekenmaterialen en knutselmateriaal. Ik begeleid en ondersteun uw kind bij elke stap.</p>
+        <p>Ontdek hoe speltherapie uw kind kan helpen groeien en zich verder ontwikkelen. Lees verder op mijn website voor meer informatie of neem contact op met mij.</p>
+      </div>
+      <ul class="kaarten">
+        {kaarten.map((k) => (
+          <li>
+            <Picture src={k.src} alt={k.alt} formats={['avif', 'webp']} widths={[360, 530, 800]} sizes="(min-width: 861px) 360px, 92vw" />
+            <h3>{k.titel}</h3>
+            <p>{k.tekst}</p>
+            <p><ArrowLink href={k.href} size="s">Meer lezen<span class="sr-only"> over {k.titel.replace('?', '').toLowerCase()}</span></ArrowLink></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="afspraak">
+    <div class="container">
+      <h2>Neem contact op voor een vrijblijvende afspraak</h2>
+      <p>Ontdek hoe speltherapie uw kind kan helpen groeien en zich verder ontwikkelen. Lees verder op de website voor meer informatie of neem contact op met mij.</p>
+      <p class="afspraak__link"><ArrowLink href="/contact/">Maak een afspraak</ArrowLink></p>
+      <Picture src={parachute} alt="Kinderen spelen samen met een kleurrijke speelparachute" formats={['avif', 'webp']} fallbackFormat="png" widths={[400, 642]} sizes="(min-width: 700px) 600px, 92vw" />
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .hero-link { margin-top: var(--space-s); }
+  .rij { display: grid; gap: var(--space-s) var(--space-l); margin-top: var(--space-l); }
+  .rij--lijn { padding-top: var(--space-l); border-top: 1px solid var(--color-border); }
+  .fotos { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-s); }
+  .fotos :global(img) { width: 100%; aspect-ratio: 10 / 7; object-fit: cover; border-radius: var(--radius-m); }
+  .kaarten { display: grid; gap: var(--space-l) var(--space-m); list-style: none; padding: var(--space-l) 0 0; margin-top: var(--space-l); border-top: 1px solid color-mix(in srgb, var(--color-text) 18%, transparent); }
+  .kaarten li { display: grid; gap: var(--space-xs); align-content: start; }
+  .kaarten :global(img) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-m); margin-bottom: var(--space-xs); }
+  .afspraak { padding-top: var(--space-section); text-align: center; color: var(--color-primary); background: linear-gradient(color-mix(in srgb, var(--color-brand) 55%, white), color-mix(in srgb, var(--color-brand) 12%, white)); }
+  .afspraak .container { display: grid; gap: var(--space-m); justify-items: center; }
+  .afspraak p { max-width: 62ch; }
+  .afspraak h2 { font-size: var(--text-xxl); }
+  .afspraak :global(img) { width: min(600px, 100%); }
+  @media (min-width: 861px) {
+    .rij { grid-template-columns: 1fr 2fr; }
+    .kaarten { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>

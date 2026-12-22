@@ -1,0 +1,91 @@
+# Pages CMS: wat Heidi zelf kan aanpassen op spelpraktijk.be.
+# De kosten en de pagina Over mij. Al de rest blijft in de code (Billie Branding).
+# Opslaan = commit op main = na 1 à 2 minuten live.
+
+content:
+  - name: kosten
+    label: Kosten
+    type: file
+    path: src/data/kosten.yml
+    fields:
+      - name: titel
+        label: Titel boven de prijzen
+        description: Bijvoorbeeld "Kosten 2025 - 2026".
+        type: string
+        required: true
+      - name: tarieven
+        label: Prijzen
+        description: Klik op een regel om ze te openen. Sleep om de volgorde te veranderen.
+        type: object
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: '{naam}: {prijs}'
+        fields:
+          - name: naam
+            label: Omschrijving
+            description: Bijvoorbeeld "Therapiesessie (50 minuten)".
+            type: string
+            required: true
+          - name: prijs
+            label: Prijs
+            description: Bijvoorbeeld "80 euro".
+            type: string
+            required: true
+      - name: opmerkingen
+        label: Opmerkingen onder de prijzen
+        description: Eén blokje per alinea, bijvoorbeeld de regels voor annuleren.
+        type: text
+        list: true
+
+  - name: over-mij
+    label: Over mij
+    type: file
+    path: src/data/over-mij.yml
+    fields:
+      - name: intro
+        label: Voorstelling
+        type: object
+        fields:
+          - name: titel
+            label: Titel
+            type: string
+            required: true
+          - name: tekst
+            label: Tekst
+            description: Laat een lege regel tussen twee alinea's.
+            type: text
+            required: true
+      - name: aanpak
+        label: Aanpak
+        type: object
+        fields:
+          - name: titel
+            label: Titel
+            type: string
+            required: true
+          - name: tekst
+            label: Tekst
+            description: Laat een lege regel tussen twee alinea's.
+            type: text
+            required: true
+      - name: opleidingen
+        label: Expertise en opleidingen
+        description: Eén opleiding per regel. Sleep om de volgorde te veranderen.
+        type: string
+        list:
+          min: 1
+      - name: vragen
+        label: Met welke vragen kan men bij jou terecht
+        type: object
+        fields:
+          - name: titel
+            label: Titel
+            type: string
+            required: true
+          - name: tekst
+            label: Tekst
+            description: Laat een lege regel tussen twee alinea's.
+            type: text
+            required: true

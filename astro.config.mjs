@@ -36,6 +36,22 @@ export default defineConfig({
    */
   fonts: [
     {
+      // Koppen: Old Standard TT (zoals op de oude site), lokaal uit @fontsource/old-standard-tt.
+      provider: fontProviders.local(),
+      name: 'Old Standard TT',
+      cssVariable: '--font-brand-heading',
+      fallbacks: ['Georgia', 'serif'],
+      options: {
+        variants: [
+          {
+            weight: '400',
+            style: 'normal',
+            src: ['./node_modules/@fontsource/old-standard-tt/files/old-standard-tt-latin-400-normal.woff2'],
+          },
+        ],
+      },
+    },
+    {
       // Standaard: Inter (variabel), lokaal uit het npm-pakket @fontsource-variable/inter.
       provider: fontProviders.local(),
       name: 'Inter',
