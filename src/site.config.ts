@@ -7,8 +7,8 @@ export const site = {
   url: 'https://spelpraktijk.be',
   /** workers.dev-adres van de Worker; de automatische klikronde test hier zolang de site niet live is */
   previewUrl: 'https://speelser.nick-c6f.workers.dev',
-  /** Zolang dit op false staat, test de klikronde het preview-adres. Op true zetten bij de livegang. */
-  live: false,
+  /** Live sinds 22 december 2026: de klikronde test url. */
+  live: true,
   name: 'Speelser',
   /** Standaard SEO-omschrijving, per pagina te overschrijven */
   description: 'Speelser is een praktijk voor speltherapie in Kalmthout (Nieuwmoer). Speltherapie voor kinderen van 4 tot 12 jaar om gevoelens te uiten en te verwerken.',
